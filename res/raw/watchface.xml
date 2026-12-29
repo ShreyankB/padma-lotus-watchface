@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WatchFace width="450" height="450" clipShape="CIRCLE">
+    <Metadata key="CLOCK_TYPE" value="DIGITAL" />
+    <Metadata key="PREVIEW_TIME" value="14:42:00" />
+
+    <Scene backgroundColor="#FF000000">
+
+        <!-- Serene 7-petal Padma Lotus gently breathing -->
+        <PartImage x="0" y="0" width="450" height="450" name="PadmaLotusBg" alpha="255">
+            <Transform target="alpha" value="200 + 55 * sin([SECOND_MILLISECOND] * 1.57)" />
+            <Variant mode="AMBIENT" target="alpha" value="180" />
+            <Image resource="bg_lotus" />
+        </PartImage>
+
+        <!-- Gentle pulsing pearl dot above lotus center petal -->
+        <PartDraw x="215" y="210" width="20" height="20" name="LotusPearl" alpha="220">
+            <Transform target="alpha" value="100 + 155 * sin([SECOND_MILLISECOND] * 6.28318 * (clamp(round([HEART_RATE]), 50, 140) / 60))" />
+            <Variant mode="AMBIENT" target="alpha" value="150" />
+            <Ellipse x="3" y="3" width="14" height="14">
+                <Fill color="#33FFFFFF" />
+            </Ellipse>
+            <Ellipse x="7" y="7" width="6" height="6">
+                <Fill color="#FFFFFFFF" />
+            </Ellipse>
+        </PartDraw>
+
+        <!-- Clean open sky Date (no U-tilak!) -->
+        <PartText x="55" y="48" width="340" height="32" name="DayDate" alpha="220">
+            <Variant mode="AMBIENT" target="alpha" value="180" />
+            <Text align="CENTER">
+                <Font family="outfit" size="20" weight="MEDIUM" color="#FFFFFFFF">
+                    <Upper>
+                        <Template>%s  ·  %s %s
+                            <Parameter expression="[DAY_OF_WEEK_S]" />
+                            <Parameter expression="[DAY_Z]" />
+                            <Parameter expression="[MONTH_S]" />
+                        </Template>
+                    </Upper>
+                </Font>
+            </Text>
+        </PartText>
+
+        <!-- Bold 24-hour HH:MM -->
+        <DigitalClock x="8" y="80" width="434" height="146" alpha="255">
+            <Variant mode="AMBIENT" target="alpha" value="212" />
+            <TimeText x="0" y="0" width="434" height="146" format="hh:mm" hourFormat="24" align="CENTER">
+                <Font family="outfit" size="124" weight="NORMAL" color="#FFFFFFFF" />
+            </TimeText>
+        </DigitalClock>
+
+        <!-- Vertical divider -->
+        <PartDraw x="0" y="0" width="450" height="450" name="StatsDivider" alpha="200">
+            <Variant mode="AMBIENT" target="alpha" value="145" />
+            <Line startX="225" startY="370" endX="225" endY="406">
+                <Stroke color="#FF4D4D4D" thickness="1.1" />
+            </Line>
+        </PartDraw>
+
+        <!-- Steps Count -->
+        <PartText x="62" y="366" width="156" height="32" name="StepCount" alpha="255">
+            <Variant mode="AMBIENT" target="alpha" value="200" />
+            <Text align="CENTER">
+                <Font family="outfit" size="27" weight="MEDIUM" color="#FFFFFFFF">
+                    <Template>%d
+                        <Parameter expression="[STEP_COUNT]" />
+                    </Template>
+                </Font>
+            </Text>
+        </PartText>
+        <PartText x="62" y="396" width="156" height="18" name="StepsLabel" alpha="180">
+            <Variant mode="AMBIENT" target="alpha" value="145" />
+            <Text align="CENTER">
+                <Font family="outfit" size="11" weight="SEMI_BOLD" color="#FFFFFFFF">
+                    <Template>STEPS</Template>
+                </Font>
+            </Text>
+        </PartText>
+
+        <!-- Heart Rate (rounded BPM) -->
+        <PartText x="232" y="366" width="156" height="32" name="HeartRateValue" alpha="255">
+            <Variant mode="AMBIENT" target="alpha" value="200" />
+            <Text align="CENTER">
+                <Font family="outfit" size="27" weight="MEDIUM" color="#FFFFFFFF">
+                    <Template>%d
+                        <Parameter expression="round([HEART_RATE])" />
+                    </Template>
+                </Font>
+            </Text>
+        </PartText>
+        <PartText x="232" y="396" width="156" height="18" name="HeartRateLabel" alpha="180">
+            <Variant mode="AMBIENT" target="alpha" value="145" />
+            <Text align="CENTER">
+                <Font family="outfit" size="11" weight="SEMI_BOLD" color="#FFFFFFFF">
+                    <Template>BPM</Template>
+                </Font>
+            </Text>
+        </PartText>
+
+        <!-- Subtle white live step progress line along water edge -->
+        <PartDraw x="0" y="0" width="450" height="450" name="StepsWhiteBar" alpha="245">
+            <Variant mode="AMBIENT" target="alpha" value="180" />
+            <Line startX="140" startY="424" endX="310" endY="424">
+                <Stroke color="#FF303030" thickness="1.6" cap="ROUND" />
+            </Line>
+            <Line startX="140" startY="424" endX="140" endY="424">
+                <Transform target="endX" value="140 + clamp([STEP_PERCENT], 0, 100) * 1.7" />
+                <Stroke color="#FFFFFFFF" thickness="2.4" cap="ROUND" />
+            </Line>
+        </PartDraw>
+
+    </Scene>
+</WatchFace>

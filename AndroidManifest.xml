@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.custom.padmalotus.watchface"
+    android:versionCode="2"
+    android:versionName="2.0">
+    <uses-feature android:name="android.hardware.type.watch" />
+    <uses-sdk android:minSdkVersion="33" android:targetSdkVersion="35" />
+    <application android:allowBackup="false" android:hasCode="false" android:label="@string/watch_face_name">
+        <property android:name="com.google.wear.watchface.format.version" android:value="2" />
+        <property android:name="com.google.wear.watchface.format.publisher" android:value="CustomPadmaLotus" />
+        <meta-data android:name="com.google.android.wearable.standalone" android:value="true" />
+    </application>
+</manifest>
